@@ -114,17 +114,6 @@ class LangKeysTest {
     }
 
     @Test
-    void oldCooldownWarnPathIsStillRead() throws IOException {
-        write("""
-                player:
-                  cooldown_warn:
-                    - "CHAT=<gray>wait <remaining>"
-                """);
-        assertEquals(List.of(new Notification(Channel.CHAT, "<gray>wait <remaining>", "")),
-                load().get(LangKeys.COOLDOWN_WARN));
-    }
-
-    @Test
     void generatedFileReloadsToTheSameValues() {
         XConfig first = load();
         XConfig second = load();

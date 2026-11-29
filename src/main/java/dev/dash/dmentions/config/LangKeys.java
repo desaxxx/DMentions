@@ -21,7 +21,6 @@ public final class LangKeys {
                     "(!) Messages are on MiniMessage format: https://docs.papermc.io/adventure/minimessage/format",
                     "(!) Leave an empty array to disable a message: sender_message: []",
                     "")
-            .alias("player.cooldown_warn")
             .defaultValue(List.of(new Notification(Channel.ACTION_BAR, "<red>You must wait <remaining> before mentioning.", "")))
             .build();
 
