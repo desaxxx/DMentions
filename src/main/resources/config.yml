@@ -1,34 +1,59 @@
 # Configuration version - do not edit.
 config-version: 1
+
+# ============================================================
+#  General
+# ============================================================
+
 # This file should exist within lang directory.
 lang_file: en-US
+
 # Checks Modrinth for a newer version when the server starts.
 # Players with dmentions.update.notify (operators by default) are told when they join.
 check_for_updates: true
+
+# Used as <prefix> in the language file.
 prefix: <dark_gray>[<#ffd16d>DMentions<dark_gray>]<reset>
+
+# ============================================================
+#  Mention rules
+# ============================================================
+
 # Maximum number of mentions per message.
 mention_limit: 2
-# Whether mentions are case sensitive.
+
+# Whether mentions are case-sensitive.
 case_sensitive: false
+
 # If true, a player mentioned more than once in the same message
 # (e.g. "@everyone Steve") gets a notification for each mention.
 # If false, only the first one.
 allow_multiple_notifications: false
+
 # Prevents mentioning vanished players, even with @everyone.
 # Works with any vanish plugin that marks players as vanished (Essentials, Staff++, SuperVanish, ...).
 vanish_respect: true
+
 # Prevents mentioning players who ignore the sender, even with @everyone. Requires Essentials.
 ignore_respect: true
+
 # Prevents mentioning AFK players. @everyone still reaches them. Requires Essentials.
 afk_respect: false
+
 # Worlds that players cannot mention anybody.
 disabled_worlds:
 - no_mention_world_1
 - no_mention_world_2
+
+# ============================================================
+#  Storage
+# ============================================================
 storage:
   # The type of storage to store user data: YAML, SQLITE or MYSQL.
   # Changing it requires a server restart, /dms reload does not apply it.
+  # Existing user data is not moved to the new storage type.
   type: YAML
+
   # host, port, name, username, password and use_ssl are only used when type is MYSQL.
   host: localhost
   port: 3306
@@ -36,8 +61,24 @@ storage:
   username: root
   password: password
   use_ssl: false
+
   # The prefix of the database table. Used by SQLITE and MYSQL.
   prefix: dmentions_
+
+# ============================================================
+#  Mention types
+#
+#  enabled     Whether this mention type can be used.
+#  permission  Permission needed to send this mention.
+#  keyword     What a player types in chat to mention.
+#  display     How the keyword looks in the chat message.
+#  sound       sound;volume;pitch
+#              Custom sounds from a resource pack work too,
+#              e.g. myserver:mention.ping;1.0;1.0
+#  cooldown    Time between two mentions, e.g. 30s, 5m, 1h.
+# ============================================================
+
+# Mentions a single player by name.
 player:
   enabled: true
   permission: dmentions.mention.player
@@ -47,6 +88,8 @@ player:
   custom_display: <#eac773>@<custom_name>
   sound: minecraft:block.note_block.pling;1.0;1.0
   cooldown: 5s
+
+# Mentions every online player.
 everyone:
   enabled: true
   permission: dmentions.mention.everyone
@@ -54,6 +97,8 @@ everyone:
   display: <#8fb56c>@everyone
   sound: minecraft:entity.wither.spawn;1.0;1.0
   cooldown: 10s
+
+# Mentions the players around the sender.
 nearby:
   enabled: true
   permission: dmentions.mention.nearby
@@ -63,6 +108,8 @@ nearby:
   cooldown: 10s
   # Checked as a box: each axis separately.
   radius: 20
+
+# Mentions the members of a permission group.
 group:
   enabled: true
   permission: dmentions.mention.group.<group>

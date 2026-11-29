@@ -59,7 +59,7 @@ class ConfigEditorTest {
         assertTrue(config.get(ConfigKeys.CASE_SENSITIVE));
         assertEquals(1, applied);
         assertTrue(file().contains("case_sensitive: true"));
-        assertTrue(file().contains("# Whether mentions are case sensitive."), "comments survive the write");
+        assertTrue(file().contains("# Whether mentions are case-sensitive."), "comments survive the write");
         assertFalse(Files.exists(dir.resolve("config.yml.tmp")), "temp file left behind");
     }
 

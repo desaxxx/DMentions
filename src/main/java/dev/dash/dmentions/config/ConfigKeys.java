@@ -3,6 +3,7 @@ package dev.dash.dmentions.config;
 import dev.dash.dmentions.mention.type.GroupSettings;
 import dev.dash.dmentions.storage.StorageType;
 import dev.yoshi.xconfig.ConfigKey;
+import dev.yoshi.xconfig.ConfigSection;
 import dev.yoshi.xconfig.TypeToken;
 
 import java.time.Duration;
@@ -16,32 +17,47 @@ import static dev.yoshi.xconfig.ConfigKey.elementMap;
 public final class ConfigKeys {
 
     public static final ConfigKey<String> LANG_FILE = builder("lang_file", String.class)
+            .blankLine()
+            .comment("============================================================")
+            .comment(" General")
+            .comment("============================================================")
+            .blankLine()
             .comment("This file should exist within lang directory.")
             .defaultValue("en-US")
             .build();
 
     public static final ConfigKey<Boolean> CHECK_FOR_UPDATES = builder("check_for_updates", Boolean.class)
+            .blankLine()
             .comment("Checks Modrinth for a newer version when the server starts.",
                     "Players with dmentions.update.notify (operators by default) are told when they join.")
             .defaultValue(true)
             .build();
 
     public static final ConfigKey<String> PREFIX = builder("prefix", String.class)
+            .blankLine()
+            .comment("Used as <prefix> in the language file.")
             .defaultValue("<dark_gray>[<#ffd16d>DMentions<dark_gray>]<reset>")
             .build();
 
     public static final ConfigKey<Integer> MENTION_LIMIT = builder("mention_limit", Integer.class)
+            .blankLine()
+            .comment("============================================================")
+            .comment(" Mention rules")
+            .comment("============================================================")
+            .blankLine()
             .comment("Maximum number of mentions per message.")
             .defaultValue(2)
             .validate(limit -> limit >= 0, "Mention limit must be 0 or greater")
             .build();
 
     public static final ConfigKey<Boolean> CASE_SENSITIVE = builder("case_sensitive", Boolean.class)
-            .comment("Whether mentions are case sensitive.")
+            .blankLine()
+            .comment("Whether mentions are case-sensitive.")
             .defaultValue(false)
             .build();
 
     public static final ConfigKey<Boolean> ALLOW_MULTIPLE_NOTIFICATIONS = builder("allow_multiple_notifications", Boolean.class)
+            .blankLine()
             .comment("If true, a player mentioned more than once in the same message",
                     "(e.g. \"@everyone Steve\") gets a notification for each mention.",
                     "If false, only the first one.")
@@ -49,33 +65,46 @@ public final class ConfigKeys {
             .build();
 
     public static final ConfigKey<Boolean> VANISH_RESPECT = builder("vanish_respect", Boolean.class)
+            .blankLine()
             .comment("Prevents mentioning vanished players, even with @everyone.",
                     "Works with any vanish plugin that marks players as vanished (Essentials, Staff++, SuperVanish, ...).")
             .defaultValue(true)
             .build();
 
     public static final ConfigKey<Boolean> IGNORE_RESPECT = builder("ignore_respect", Boolean.class)
+            .blankLine()
             .comment("Prevents mentioning players who ignore the sender, even with @everyone. Requires Essentials.")
             .defaultValue(true)
             .build();
 
     public static final ConfigKey<Boolean> AFK_RESPECT = builder("afk_respect", Boolean.class)
+            .blankLine()
             .comment("Prevents mentioning AFK players. @everyone still reaches them. Requires Essentials.")
             .defaultValue(false)
             .build();
 
     public static final ConfigKey<List<String>> DISABLED_WORLDS = builder("disabled_worlds", new TypeToken<List<String>>() {})
+            .blankLine()
             .comment("Worlds that players cannot mention anybody.")
             .defaultValue(List.of("no_mention_world_1","no_mention_world_2"))
+            .build();
+
+    public static final ConfigSection STORAGE = ConfigSection.builder("storage")
+            .blankLine()
+            .comment("============================================================")
+            .comment(" Storage")
+            .comment("============================================================")
             .build();
 
     public static final ConfigKey<StorageType> STORAGE_TYPE = builder("storage.type", StorageType.class)
             .comment("The type of storage to store user data: YAML, SQLITE or MYSQL.",
                     "Changing it requires a server restart, /dms reload does not apply it.")
+            .comment("Existing user data is not moved to the new storage type.")
             .defaultValue(StorageType.YAML)
             .build();
 
     public static final ConfigKey<String> STORAGE_HOST = builder("storage.host", String.class)
+            .blankLine()
             .comment("host, port, name, username, password and use_ssl are only used when type is MYSQL.")
             .defaultValue("localhost")
             .build();
@@ -101,8 +130,27 @@ public final class ConfigKeys {
             .build();
 
     public static final ConfigKey<String> STORAGE_PREFIX = builder("storage.prefix", String.class)
+            .blankLine()
             .comment("The prefix of the database table. Used by SQLITE and MYSQL.")
             .defaultValue("dmentions_")
+            .build();
+
+    public static final ConfigSection PLAYER = ConfigSection.builder("player")
+            .blankLine()
+            .comment("============================================================")
+            .comment(" Mention types")
+            .comment("")
+            .comment(" enabled     Whether this mention type can be used.")
+            .comment(" permission  Permission needed to send this mention.")
+            .comment(" keyword     What a player types in chat to mention.")
+            .comment(" display     How the keyword looks in the chat message.")
+            .comment(" sound       sound;volume;pitch")
+            .comment("             Custom sounds from a resource pack work too,")
+            .comment("             e.g. myserver:mention.ping;1.0;1.0")
+            .comment(" cooldown    Time between two mentions, e.g. 30s, 5m, 1h.")
+            .comment("============================================================")
+            .blankLine()
+            .comment("Mentions a single player by name.")
             .build();
 
     public static final ConfigKey<Boolean> PLAYER_ENABLED = builder("player.enabled", Boolean.class)
@@ -135,6 +183,11 @@ public final class ConfigKeys {
             .defaultValue(Duration.ofSeconds(5))
             .build();
 
+    public static final ConfigSection EVERYONE = ConfigSection.builder("everyone")
+            .blankLine()
+            .comment("Mentions every online player.")
+            .build();
+
     public static final ConfigKey<Boolean> EVERYONE_ENABLED = builder("everyone.enabled", Boolean.class)
             .defaultValue(true)
             .build();
@@ -158,6 +211,11 @@ public final class ConfigKeys {
 
     public static final ConfigKey<Duration> EVERYONE_COOLDOWN = builder("everyone.cooldown", Duration.class)
             .defaultValue(Duration.ofSeconds(10))
+            .build();
+
+    public static final ConfigSection NEARBY = ConfigSection.builder("nearby")
+            .blankLine()
+            .comment("Mentions the players around the sender.")
             .build();
 
     public static final ConfigKey<Boolean> NEARBY_ENABLED = builder("nearby.enabled", Boolean.class)
@@ -189,6 +247,11 @@ public final class ConfigKeys {
             .comment("Checked as a box: each axis separately.")
             .defaultValue(20)
             .validate(r -> r > 0, "Nearby radius must be greater than 0")
+            .build();
+
+    public static final ConfigSection GROUP = ConfigSection.builder("group")
+            .blankLine()
+            .comment("Mentions the members of a permission group.")
             .build();
 
     public static final ConfigKey<Boolean> GROUP_ENABLED = builder("group.enabled", Boolean.class)
