@@ -7,9 +7,10 @@ import java.nio.file.Path;
 
 public class LangConfigFactory {
 
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     public static XConfigBuilder create(Path langFile) {
-        return XConfig.builder(langFile).version(VERSION).keys(LangKeys.class);
+        return XConfig.builder(langFile).version(VERSION).keys(LangKeys.class)
+                .migration(2, m -> m.remove("update_available"));
     }
 }

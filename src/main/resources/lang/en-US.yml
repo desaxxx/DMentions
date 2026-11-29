@@ -1,5 +1,5 @@
 # Configuration version - do not edit.
-config-version: 1
+config-version: 2
 # (!) Three types of text channels are supported: CHAT, ACTION_BAR, TITLE.
 #     Usage: "CHANNEL_TYPE=Any message"
 #     The messages goes to chat if not specified.
@@ -13,9 +13,6 @@ config-version: 1
 #
 cooldown_warn:
 - ACTION_BAR=<red>You must wait <remaining> before mentioning.
-update_available:
-- 'CHAT=<prefix> <yellow>A new version is available: <white><latest> <gray>(current:
-  <current>) <click:open_url:''https://modrinth.com/plugin/dmentions''><#ffd16d><u>Download</u></click>'
 disabled_world_warn:
 - ACTION_BAR=<prefix> <red>You can't mention a player in this world.
 mention_restricted_warn:

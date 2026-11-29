@@ -34,17 +34,21 @@ public final class MessageService {
         if (notifications == null) return;
 
         for (Notification n : notifications) {
-            switch (n.channel()) {
-                case CHAT -> audience.sendMessage(
-                        render(n.text(), TagResolver.resolver(placeholders), prefixResolver())
-                );
-                case ACTION_BAR -> audience.sendActionBar(
-                        render(n.text(), TagResolver.resolver(placeholders), prefixResolver())
-                );
-                case TITLE -> audience.showTitle(
-                        Title.title(render(n.text(), TagResolver.resolver(placeholders), prefixResolver()), render(n.subtitle(), TagResolver.resolver(placeholders), prefixResolver()))
-                );
-            }
+            send(audience, n, placeholders);
+        }
+    }
+
+    public void send(Audience audience, Notification notification, TagResolver... placeholders) {
+        switch (notification.channel()) {
+            case CHAT -> audience.sendMessage(
+                    render(notification.text(), TagResolver.resolver(placeholders), prefixResolver())
+            );
+            case ACTION_BAR -> audience.sendActionBar(
+                    render(notification.text(), TagResolver.resolver(placeholders), prefixResolver())
+            );
+            case TITLE -> audience.showTitle(
+                    Title.title(render(notification.text(), TagResolver.resolver(placeholders), prefixResolver()), render(notification.subtitle(), TagResolver.resolver(placeholders), prefixResolver()))
+            );
         }
     }
 
