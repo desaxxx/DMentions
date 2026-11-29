@@ -33,8 +33,9 @@ class DefaultFilesGeneratorTest {
                 committed + " is out of date, run ./gradlew generateDefaultFiles");
     }
 
-    // git may check the file out with CRLF on Windows
+    // git may check the file out with CRLF on Windows, and the YAML writer indents blank lines inside a section
+    // ("  "), which editors strip on save
     private static String read(Path path) throws IOException {
-        return Files.readString(path).replace("\r\n", "\n");
+        return Files.readString(path).replace("\r\n", "\n").replaceAll("(?m)[ \\t]+$", "");
     }
 }
