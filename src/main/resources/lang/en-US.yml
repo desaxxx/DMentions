@@ -1,0 +1,108 @@
+# Configuration version - do not edit.
+config-version: 1
+# (!) Three types of text channels are supported: CHAT, ACTION_BAR, TITLE.
+#     Usage: "CHANNEL_TYPE=Any message"
+#     The messages goes to chat if not specified.
+#     Examples:
+#       - "ACTION_BAR=<red>Hello there!"
+#       - "TITLE=<#4bbdbc>Mention||<white>You have been mentioned by a player."
+#       - "CHAT=<prefix> <gray>This is a prefixed message which you configured at config.yml"
+#     For the TITLE case, use || as a delimiter to separate the main title from the subtitle.
+# (!) Messages are on MiniMessage format: https://docs.papermc.io/adventure/minimessage/format
+# (!) Leave an empty array to disable a message: sender_message: []
+#
+cooldown_warn:
+- ACTION_BAR=<red>You must wait <remaining> before mentioning.
+update_available:
+- 'CHAT=<prefix> <yellow>A new version is available: <white><latest> <gray>(current:
+  <current>) <click:open_url:''https://modrinth.com/plugin/dmentions''><#ffd16d><u>Download</u></click>'
+disabled_world_warn:
+- ACTION_BAR=<prefix> <red>You can't mention a player in this world.
+mention_restricted_warn:
+- ACTION_BAR=<prefix> <red>You don't have permission to mention that player.
+afk_warn:
+- ACTION_BAR=<prefix> <red>You can't mention an AFK player.
+player:
+  sender_message:
+  - ACTION_BAR=<prefix> <#f4e4c0>You mentioned <#ddf7a6><target><#f4e4c0>.
+  target_message:
+  - ACTION_BAR=<prefix> <#ddf7a6><sender> <#f4e4c0>mentioned you.
+  - TITLE=<prefix>||<#f4e4c0>You have been mentioned in chat.
+everyone:
+  sender_message:
+  - ACTION_BAR=<prefix> <#f4e4c0>You mentioned everyone.
+  target_message:
+  - ACTION_BAR=<prefix> <#f4e4c0>Player <#ddf7a6><sender><#f4e4c0> mentioned everyone.
+  - TITLE=<prefix>||<#f4e4c0>You have been mentioned in chat.
+nearby:
+  sender_message:
+  - ACTION_BAR=<prefix> <#f4e4c0>You mentioned nearby players.
+  target_message:
+  - ACTION_BAR=<prefix> <#f4e4c0>Player <#ddf7a6><sender><#f4e4c0> mentioned nearby
+    players.
+  - TITLE=<prefix>||<#f4e4c0>You have been mentioned in chat.
+group:
+  sender_message:
+  - ACTION_BAR=<prefix> <#f4e4c0>You mentioned <#ddf7a6><group><#f4e4c0> members.
+  target_message:
+  - ACTION_BAR=<prefix> <#f4e4c0>Player <#ddf7a6><sender><#f4e4c0> mentioned <#ddf7a6><group><#f4e4c0>
+    members.
+  - TITLE=<prefix>||<#f4e4c0>You have been mentioned in chat.
+command:
+  help:
+    header:
+    - 'CHAT=<prefix> <gray>Commands:'
+    version:
+    - CHAT=<#ffd16d>/dms version <gray>- Show the plugin version
+    toggle:
+    - CHAT=<#ffd16d>/dms toggle <gray>- Turn being mentioned on or off
+    send:
+    - CHAT=<#ffd16d>/dms send <keyword> <gray>- Send a mention
+    config:
+    - CHAT=<#ffd16d>/dms config <gray>- Open the settings menu
+    reload:
+    - CHAT=<#ffd16d>/dms reload <gray>- Reload the config and language files
+    user:
+    - CHAT=<#ffd16d>/dms user <player> mentionable <true|false> <gray>- Set whether
+      a player can be mentioned
+    - CHAT=<#ffd16d>/dms user <player> custom_name <name> <gray>- Set the name shown
+      when a player is mentioned
+    customize:
+    - CHAT=<#ffd16d>/dms customize <name> <gray>- Change the name shown when you are
+      mentioned
+  must_be_player:
+  - CHAT=<prefix> <red>You must be a player to use this command.
+  player_not_found:
+  - 'CHAT=<prefix> <red>Player not found: <white><player>'
+  version:
+  - CHAT=<prefix> <gray>Running DMentions <white><version>
+  toggle:
+    enabled:
+    - CHAT=<prefix> <green>You will now be mentioned.
+    disabled:
+    - CHAT=<prefix> <yellow>You will no longer be mentioned.
+  user:
+    mentionable:
+      enabled:
+      - CHAT=<prefix> <white><target> <green>can now be mentioned.
+      disabled:
+      - CHAT=<prefix> <white><target> <yellow>can no longer be mentioned.
+    custom_name:
+      success:
+      - CHAT=<prefix> <green>Changed the mention name of <white><target><green> from
+        <white><old_value><green> to <white><value><green>.
+  customize:
+    invalid_custom_name:
+    - 'CHAT=<prefix> <red>Invalid name: <white><value><red>. Use 3-16 letters, numbers
+      or _.'
+    success:
+    - CHAT=<prefix> <green>You changed your mention name from <white><old_value><green>
+      to <white><value><green>.
+  send:
+    invalid_keyword:
+    - 'CHAT=<prefix> <red>Invalid keyword: <white><keyword>'
+  reload:
+    success:
+    - CHAT=<prefix> <green>Reloaded the config and language files.
+    failed:
+    - CHAT=<prefix> <red>Reload failed. See the console for details.

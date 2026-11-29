@@ -77,6 +77,15 @@ tasks {
         }
     }
 
+    // DefaultFilesGeneratorTest fails when the committed files fall behind the keys
+    register<JavaExec>("generateDefaultFiles") {
+        group = "dmentions"
+        description = "Writes config.yml and lang/en-US.yml into src/main/resources from the XConfig keys."
+        classpath = sourceSets.test.get().runtimeClasspath
+        mainClass = "dev.dash.dmentions.tools.DefaultFilesGenerator"
+        args(layout.projectDirectory.dir("src/main/resources").asFile.path)
+    }
+
     processResources {
         val props = mapOf("version" to version)
         inputs.properties(props)

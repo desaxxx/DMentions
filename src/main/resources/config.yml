@@ -1,0 +1,80 @@
+# Configuration version - do not edit.
+config-version: 1
+# This file should exist within lang directory.
+lang_file: en-US
+# Checks Modrinth for a newer version when the server starts.
+# Players with dmentions.update.notify (operators by default) are told when they join.
+check_for_updates: true
+prefix: <dark_gray>[<#ffd16d>DMentions<dark_gray>]<reset>
+# Maximum number of mentions per message.
+mention_limit: 2
+# Whether mentions are case sensitive.
+case_sensitive: false
+# If true, a player mentioned more than once in the same message
+# (e.g. "@everyone Steve") gets a notification for each mention.
+# If false, only the first one.
+allow_multiple_notifications: false
+# Prevents mentioning vanished players, even with @everyone.
+# Works with any vanish plugin that marks players as vanished (Essentials, Staff++, SuperVanish, ...).
+vanish_respect: true
+# Prevents mentioning players who ignore the sender, even with @everyone. Requires Essentials.
+ignore_respect: true
+# Prevents mentioning AFK players. @everyone still reaches them. Requires Essentials.
+afk_respect: false
+# Worlds that players cannot mention anybody.
+disabled_worlds:
+- no_mention_world_1
+- no_mention_world_2
+storage:
+  # The type of storage to store user data: YAML, SQLITE or MYSQL.
+  # Changing it requires a server restart, /dms reload does not apply it.
+  type: YAML
+  # host, port, name, username, password and use_ssl are only used when type is MYSQL.
+  host: localhost
+  port: 3306
+  name: dmentions
+  username: root
+  password: password
+  use_ssl: false
+  # The prefix of the database table. Used by SQLITE and MYSQL.
+  prefix: dmentions_
+player:
+  enabled: true
+  permission: dmentions.mention.player
+  keyword: <player>
+  display: <#a9e871>@<player>
+  # Display of the mention if the player set a custom name (/dms customize).
+  custom_display: <#eac773>@<custom_name>
+  sound: minecraft:block.note_block.pling;1.0;1.0
+  cooldown: 5s
+everyone:
+  enabled: true
+  permission: dmentions.mention.everyone
+  keyword: '@everyone'
+  display: <#8fb56c>@everyone
+  sound: minecraft:entity.wither.spawn;1.0;1.0
+  cooldown: 10s
+nearby:
+  enabled: true
+  permission: dmentions.mention.nearby
+  keyword: '@nearby'
+  display: <#ea79b8>@nearby
+  sound: minecraft:entity.player.levelup;1.0;1.0
+  cooldown: 10s
+  # Checked as a box: each axis separately.
+  radius: 20
+group:
+  enabled: true
+  permission: dmentions.mention.group.<group>
+  keyword: '@<group>'
+  display: <#73c7dc>@<group>
+  sound: minecraft:item.totem.use;1.0;1.0
+  cooldown: 5s
+  disabled_groups:
+  - admin
+  - owner
+  list:
+    default:
+      display: <#c0dee6>@<group>
+      sound: minecraft:item.totem.use;1.0;1.0
+      cooldown: 5s
