@@ -1,5 +1,10 @@
 # Configuration version - do not edit.
 config-version: 2
+
+# ============================================================
+#  How messages work
+# ============================================================
+#
 # (!) Three types of text channels are supported: CHAT, ACTION_BAR, TITLE.
 #     Usage: "CHANNEL_TYPE=Any message"
 #     The messages goes to chat if not specified.
@@ -8,29 +13,49 @@ config-version: 2
 #       - "TITLE=<#4bbdbc>Mention||<white>You have been mentioned by a player."
 #       - "CHAT=<prefix> <gray>This is a prefixed message which you configured at config.yml"
 #     For the TITLE case, use || as a delimiter to separate the main title from the subtitle.
+#
 # (!) Messages are on MiniMessage format: https://docs.papermc.io/adventure/minimessage/format
+#
 # (!) Leave an empty array to disable a message: sender_message: []
 #
+
+# ============================================================
+#  General
+# ============================================================
+
 cooldown_warn:
 - ACTION_BAR=<red>You must wait <remaining> before mentioning.
+
 disabled_world_warn:
 - ACTION_BAR=<prefix> <red>You can't mention a player in this world.
+
 mention_restricted_warn:
 - ACTION_BAR=<prefix> <red>You don't have permission to mention that player.
+
 afk_warn:
 - ACTION_BAR=<prefix> <red>You can't mention an AFK player.
+
+# ============================================================
+#  Mentions
+#
+#  sender_message  Sent to the player who mentions.
+#  target_message  Sent to each player who is mentioned.
+# ============================================================
+
 player:
   sender_message:
   - ACTION_BAR=<prefix> <#f4e4c0>You mentioned <#ddf7a6><target><#f4e4c0>.
   target_message:
   - ACTION_BAR=<prefix> <#ddf7a6><sender> <#f4e4c0>mentioned you.
   - TITLE=<prefix>||<#f4e4c0>You have been mentioned in chat.
+
 everyone:
   sender_message:
   - ACTION_BAR=<prefix> <#f4e4c0>You mentioned everyone.
   target_message:
   - ACTION_BAR=<prefix> <#f4e4c0>Player <#ddf7a6><sender><#f4e4c0> mentioned everyone.
   - TITLE=<prefix>||<#f4e4c0>You have been mentioned in chat.
+
 nearby:
   sender_message:
   - ACTION_BAR=<prefix> <#f4e4c0>You mentioned nearby players.
@@ -38,6 +63,7 @@ nearby:
   - ACTION_BAR=<prefix> <#f4e4c0>Player <#ddf7a6><sender><#f4e4c0> mentioned nearby
     players.
   - TITLE=<prefix>||<#f4e4c0>You have been mentioned in chat.
+
 group:
   sender_message:
   - ACTION_BAR=<prefix> <#f4e4c0>You mentioned <#ddf7a6><group><#f4e4c0> members.
@@ -45,7 +71,13 @@ group:
   - ACTION_BAR=<prefix> <#f4e4c0>Player <#ddf7a6><sender><#f4e4c0> mentioned <#ddf7a6><group><#f4e4c0>
     members.
   - TITLE=<prefix>||<#f4e4c0>You have been mentioned in chat.
+
+# ============================================================
+#  Commands
+# ============================================================
+
 command:
+  # Lines of /dms help. A player only sees the commands they have permission for.
   help:
     header:
     - 'CHAT=<prefix> <gray>Commands:'
@@ -67,17 +99,22 @@ command:
     customize:
     - CHAT=<#ffd16d>/dms customize <name> <gray>- Change the name shown when you are
       mentioned
+
   must_be_player:
   - CHAT=<prefix> <red>You must be a player to use this command.
+
   player_not_found:
   - 'CHAT=<prefix> <red>Player not found: <white><player>'
+
   version:
   - CHAT=<prefix> <gray>Running DMentions <white><version>
+
   toggle:
     enabled:
     - CHAT=<prefix> <green>You will now be mentioned.
     disabled:
     - CHAT=<prefix> <yellow>You will no longer be mentioned.
+
   user:
     mentionable:
       enabled:
@@ -88,6 +125,7 @@ command:
       success:
       - CHAT=<prefix> <green>Changed the mention name of <white><target><green> from
         <white><old_value><green> to <white><value><green>.
+
   customize:
     invalid_custom_name:
     - 'CHAT=<prefix> <red>Invalid name: <white><value><red>. Use 3-16 letters, numbers
@@ -95,9 +133,11 @@ command:
     success:
     - CHAT=<prefix> <green>You changed your mention name from <white><old_value><green>
       to <white><value><green>.
+
   send:
     invalid_keyword:
     - 'CHAT=<prefix> <red>Invalid keyword: <white><keyword>'
+
   reload:
     success:
     - CHAT=<prefix> <green>Reloaded the config and language files.
