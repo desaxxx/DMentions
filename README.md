@@ -104,7 +104,7 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first:
 ![](https://i.imgur.com/9nPvblf.png)
 ![](https://i.imgur.com/HJNJ1qz.png)
 ![](https://i.imgur.com/ZWb7ne8.png)
-![](https://i.imgur.com/EiYUPji.png)
+![](https://i.imgur.com/atvkNHP.png)
 
 ## Thanks to Our Users!
 ![](https://bstats.org/signatures/bukkit/DMentions.svg)
