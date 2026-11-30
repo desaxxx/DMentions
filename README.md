@@ -1,6 +1,29 @@
 # DMentions
-DMentions is a versatile chat plugin that allows you to mention players effortlessly\
-Compatible with various chat plugins, it enhances your in-game communication with ease, even when they colour every letter of the message.
+Mention players in chat with sounds, notifications and colors, and without breaking your chat.
+
+![DMentions 2.x](https://raw.githubusercontent.com/wiki/desaxxx/DMentions/images/hero.gif)
+
+## Mentions that don't break your chat
+- **Works inside gradients.** Even when another chat plugin colors every single letter, the mention is still found and styled the way your config says.
+- **Your formatting survives.** The text after a mention keeps the player's own color. No more `suffix_color` per group.
+- **Painless upgrade from 1.8.** Config, language files and player data are converted automatically on the first start.
+
+<details>
+<summary><b>See 1.8 and 2.x side by side</b></summary>
+
+**Gradient chat:** 1.8 misses the mention. 2.x finds it and keeps the gradient.
+
+![Gradient chat: 1.8 vs 2.x](https://raw.githubusercontent.com/wiki/desaxxx/DMentions/images/compare-gradient.gif)
+
+**Every player keeps their own color:** 1.8 could only restore one color per group. 2.x keeps everyone's own color, with no config.
+
+![Player colors: 1.8 vs 2.x](https://raw.githubusercontent.com/wiki/desaxxx/DMentions/images/compare-player-colors.gif)
+
+**Mentions at the start of a colored message:** 1.8 misses them. 2.x finds them.
+
+![Mention at the start: 1.8 vs 2.x](https://raw.githubusercontent.com/wiki/desaxxx/DMentions/images/compare-mention-first.gif)
+
+</details>
 
 ## Download Links
 - [Modrinth](https://modrinth.com/plugin/dmentions)
@@ -82,7 +105,7 @@ Vanished players are detected automatically with EssentialsX, Staff++ and other 
 
 ## Documentation & Contact
 **Wiki**: Check out the [Wiki](https://github.com/desaxxx/DMentions/wiki) for help configuring the plugin.\
-**Contact**: Found a bug or have a suggestion? Contact me on Discord: **desaxx** or open an [issue](https://github.com/desaxxx/DMentions/issues).\
+**Contact**: Found a bug or have a suggestion? Open an [issue](https://github.com/desaxxx/DMentions/issues).\
 **Discord**: Join [Discord Server](https://discord.gg/dN6RUzZGgJ) to get support configuring the plugin.
 
 ## License
